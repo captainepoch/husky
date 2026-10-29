@@ -21,7 +21,6 @@
 package com.keylesspalace.tusky.di
 
 import android.content.SharedPreferences
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.PreferenceManager
 import androidx.room.Room
 import androidx.work.WorkerFactory
@@ -41,10 +40,6 @@ import org.koin.dsl.module
 
 val appModule = module {
     single<HuskyAppConfig> { RuntimeAppConfig(androidContext()) }
-
-    factory {
-        LocalBroadcastManager.getInstance(get())
-    } bind LocalBroadcastManager::class
 
     single {
         EventHubImpl
@@ -67,8 +62,7 @@ val appModule = module {
     } bind SharedPreferences::class
 
     single {
-        Room.databaseBuilder(get(), AppDatabase::class.java, "tuskyDB")
-            .allowMainThreadQueries()
+        Room.databaseBuilder(get(), AppDatabase::class.java, "tuskyDB").allowMainThreadQueries()
             .addMigrations(
                 AppDatabase.MIGRATION_2_3,
                 AppDatabase.MIGRATION_3_4,

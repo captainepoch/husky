@@ -106,7 +106,7 @@ class SpanUtilsTest {
         companion object {
             @Parameterized.Parameters(name = "{0}")
             @JvmStatic
-            fun data(): Iterable<Any> {
+            fun data(): Iterable<Array<Any>> {
                 return listOf(
                     arrayOf("#test", 0, 5),
                     arrayOf(" #AfterSpace", 1, 12),
