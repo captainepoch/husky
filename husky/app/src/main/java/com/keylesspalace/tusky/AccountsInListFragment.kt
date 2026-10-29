@@ -42,9 +42,8 @@ import com.keylesspalace.tusky.viewmodel.State
 import com.uber.autodispose.android.lifecycle.AndroidLifecycleScopeProvider.from
 import com.uber.autodispose.autoDispose
 import io.reactivex.android.schedulers.AndroidSchedulers
-import kotlinx.android.extensions.LayoutContainer
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.IOException
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 private typealias AccountInfo = Pair<Account, Boolean>
 
@@ -95,16 +94,13 @@ class AccountsInListFragment : DialogFragment() {
         dialog?.apply {
             // Stretch dialog to the window
             window?.setLayout(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT
             )
         }
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         binding = FragmentAccountsInListBinding.inflate(inflater, container, false)
         return binding.root
@@ -118,9 +114,7 @@ class AccountsInListFragment : DialogFragment() {
         binding.accountsSearchRecycler.layoutManager = LinearLayoutManager(view.context)
         binding.accountsSearchRecycler.adapter = searchAdapter
 
-        viewModel.state
-            .observeOn(AndroidSchedulers.mainThread())
-            .autoDispose(from(this))
+        viewModel.state.observeOn(AndroidSchedulers.mainThread()).autoDispose(from(this))
             .subscribe { state ->
                 adapter.submitList(state.accounts.asRightOrNull() ?: listOf())
 
@@ -173,15 +167,11 @@ class AccountsInListFragment : DialogFragment() {
         }
         if (error is IOException) {
             binding.messageView.setup(
-                R.drawable.elephant_offline,
-                R.string.error_network,
-                retryAction
+                R.drawable.elephant_offline, R.string.error_network, retryAction
             )
         } else {
             binding.messageView.setup(
-                R.drawable.elephant_error,
-                R.string.error_generic,
-                retryAction
+                R.drawable.elephant_error, R.string.error_generic, retryAction
             )
         }
     }
@@ -208,9 +198,7 @@ class AccountsInListFragment : DialogFragment() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val binding = ItemFollowRequestBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
+                LayoutInflater.from(parent.context), parent, false
             )
 
             return ViewHolder(binding)
@@ -221,11 +209,7 @@ class AccountsInListFragment : DialogFragment() {
         }
 
         inner class ViewHolder(private val binding: ItemFollowRequestBinding) :
-            RecyclerView.ViewHolder(binding.root),
-            View.OnClickListener,
-            LayoutContainer {
-
-            override val containerView = itemView
+            RecyclerView.ViewHolder(binding.root), View.OnClickListener {
 
             init {
                 binding.acceptButton.hide()
@@ -253,8 +237,7 @@ class AccountsInListFragment : DialogFragment() {
         }
 
         override fun areContentsTheSame(oldItem: AccountInfo, newItem: AccountInfo): Boolean {
-            return oldItem.second == newItem.second &&
-                oldItem.first.deepEquals(newItem.first)
+            return oldItem.second == newItem.second && oldItem.first.deepEquals(newItem.first)
         }
     }
 
@@ -262,25 +245,19 @@ class AccountsInListFragment : DialogFragment() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val binding = ItemFollowRequestBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
+                LayoutInflater.from(parent.context), parent, false
             )
 
             return ViewHolder(binding)
         }
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val (account, inAList) = getItem(position)
+            val [account, inAList] = getItem(position)
             holder.bind(account, inAList)
         }
 
         inner class ViewHolder(private val binding: ItemFollowRequestBinding) :
-            RecyclerView.ViewHolder(binding.root),
-            View.OnClickListener,
-            LayoutContainer {
-
-            override val containerView = binding.root
+            RecyclerView.ViewHolder(binding.root), View.OnClickListener {
 
             fun bind(account: Account, inAList: Boolean) {
                 binding.displayNameTextView.text =
@@ -305,7 +282,7 @@ class AccountsInListFragment : DialogFragment() {
             }
 
             override fun onClick(v: View?) {
-                val (account, inAList) = getItem(adapterPosition)
+                val [account, inAList] = getItem(adapterPosition)
                 if (inAList) {
                     onRemoveFromList(account.id)
                 } else {

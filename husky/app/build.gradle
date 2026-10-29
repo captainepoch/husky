@@ -3,7 +3,6 @@ import com.android.build.api.variant.ResValue
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.ksp)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
 }
 
@@ -51,8 +50,6 @@ android {
             shrinkResources false
 
             signingConfig signingConfigs.debug
-
-            getIsDefault().set(true)
         }
 
         release {
@@ -77,8 +74,6 @@ android {
         }
 
         dev {
-            getIsDefault().set(true)
-
             dimension buildVersions.flavorDimensions.release
 
             applicationId buildVersions.dev.applicationId
@@ -105,12 +100,13 @@ android {
         }
     }
 
-    applicationVariants.configureEach { variant ->
-        variant.outputs.each { output ->
-            def filename = output.outputFileName.split("\\.")
-            if(filename.size() == 2) {
-                def extension = filename[1]
-                output.outputFileName = "husky_${versionName}.${extension}"
+    androidComponents {
+        onVariants(selector().all()) { variant ->
+            variant.outputs.each { output ->
+                def filename = output.outputFileName.get().split("\\.")
+                if(filename.size() == 2) {
+                    output.outputFileName.set("husky_${output.versionName.get()}.${filename[1]}")
+                }
             }
         }
     }
@@ -125,10 +121,6 @@ android {
     compileOptions {
         sourceCompatibility = buildVersions.javaCompat
         targetCompatibility = buildVersions.javaCompat
-    }
-
-    kotlinOptions {
-        jvmTarget = buildVersions.jdkVersion
     }
 
     buildFeatures {

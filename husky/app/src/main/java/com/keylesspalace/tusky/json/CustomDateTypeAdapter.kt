@@ -99,7 +99,7 @@ class CustomDateTypeAdapter : TypeAdapter<Date>() {
 
         if (JavaVersion.isJava9OrLater()) {
             dateFormats.add(
-                PreJava9DateFormatProvider.getUSDateTimeFormat(
+                PreJava9DateFormatProvider.getUsDateTimeFormat(
                     DateFormat.DEFAULT,
                     DateFormat.DEFAULT
                 )

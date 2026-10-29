@@ -274,6 +274,10 @@ class AccountActivity :
         toolbarBackground.fillColor = ColorStateList.valueOf(Color.TRANSPARENT)
         binding.accountToolbar.background = toolbarBackground
 
+        val statusBarBackground = MaterialShapeDrawable.createWithElevationOverlay(this, appBarElevation)
+        statusBarBackground.fillColor = ColorStateList.valueOf(Color.TRANSPARENT)
+        binding.accountAppBarLayout.statusBarForeground = statusBarBackground
+
         binding.accountHeaderInfoContainer.background =
             MaterialShapeDrawable.createWithElevationOverlay(this, appBarElevation)
 
@@ -330,6 +334,7 @@ class AccountActivity :
                 ) as Int
 
                 toolbarBackground.fillColor = ColorStateList.valueOf(evaluatedToolbarColor)
+                statusBarBackground.fillColor = ColorStateList.valueOf(evaluatedToolbarColor)
 
                 binding.swipeToRefreshLayout.isEnabled = verticalOffset == 0
             }
