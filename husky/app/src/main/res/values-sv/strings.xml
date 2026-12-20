@@ -472,23 +472,16 @@
     <string name="account_note_hint">Din privata notering om detta kontot</string>
     <string name="no_announcements">Det finns inga meddelanden.</string>
     <string name="title_announcements">Meddelanden</string>
-    <string name="notification_subscription_description">Aviseringar när någon du följer skrivit en ny toot</string>
-    <string name="notification_subscription_name">Nya toots</string>
-    <string name="pref_title_notification_filter_subscriptions">någon som jag följer har skrivit en ny toot</string>
+    <string name="notification_subscription_description">Aviseringar när någon du prenumererar på publicerar ett nytt inlägg</string>
+    <string name="notification_subscription_name">Prenumerationer</string>
+    <string name="pref_title_notification_filter_subscriptions">Någon jag prenumererar på publicerade ett nytt inlägg</string>
     <string name="notification_subscription_format">%s skrev precis</string>
     <string name="wellbeing_hide_stats_profile">Dölj kvantitativ information på profiler</string>
     <string name="wellbeing_hide_stats_posts">Dölj kvantitativ information på inlägg</string>
     <string name="limit_notifications">Begränsa tidslinje aviseringar</string>
     <string name="review_notifications">Ändra aviseringar</string>
-    <string name="wellbeing_mode_notice">Information som kan påverka ditt välmående kommer att döljas. Detta inkluderar:
-\n
-\n- Favorisering/Knuff/Följaraviseringar
-\n- Favorisering/Antal knuffar
-\n- Följare/Inlägg på profiler
-\n
-\nPush-aviseringar påverkas inte, men du ändra dina aviseringinställningar manuellt.</string>
+    <string name="wellbeing_mode_notice">Viss information som kan påverka ditt psykiska välbefinnande döljs. Det omfattar följande:\n\n - Aviseringar om favoriter, boostar och följare\n - Antal favoriter och boostar på inlägg\n - Statistik över följare och inlägg på profiler\n\nPushaviseringar påverkas inte, men du kan själv granska dina aviseringsinställningar.</string>
     <string name="pref_title_wellbeing_mode">Välmående</string>
-
     <string name="action_emoji_react">Reagera</string>
     <string name="action_emoji_unreact">Ta bort reaktion</string>
     <string name="action_emoji_reacted_by">Vem reagerade</string>
@@ -511,4 +504,77 @@
     <string name="pref_title_default_formatting">Syntax på formatteringsstandard (om instansen stödjer det)</string>
     <string name="pref_title_notification_filter_emoji">reaktioner på mina inlägg med emojis</string>
     <string name="pref_title_enable_experimental_stickers">Aktivera experimentell Pleroma-FE klistermärke (om möjligt)</string>
+    <string name="title_public_bubble">Bubbla</string>
+    <string name="action_schedule_toot">Schemalägg inlägg</string>
+    <string name="pref_default_post_expire_in">Ange när publicerade inlägg ska förfalla</string>
+    <string name="pref_default_post_expire_in_summary">Minsta värde är 1 dag. Ange 0 för att inaktivera.</string>
+    <string name="pref_default_post_expire_in_explanation">Ange minst 1 dag för att låta servern automatiskt radera inlägg när tiden löper ut.\n\nDetta kan ställas in under ”Kontoinställningar”.</string>
+    <string name="status_media_audio">Ljud</string>
+    <string name="status_media_attachments">Bilagor</string>
+    <string name="label_duration">Varaktighet</string>
+    <string name="duration_indefinite">Obestämd</string>
+    <string name="error_upload_max_media_reached">Du kan inte bifoga fler än %1$d mediefiler.</string>
+    <string name="dialog_delete_list_warning">Vill du verkligen ta bort listan %s?</string>
+    <string name="drafts_toot_failed_to_send">Det gick inte att skicka inlägget!</string>
+    <string name="new_drafts_warning">Utkastfunktionen i Husky har gjorts om helt för att bli snabbare, enklare att använda och ha färre fel.\n Du kan fortfarande komma åt dina gamla utkast via en knapp på den nya utkastskärmen, men de tas bort i en framtida uppdatering!</string>
+    <string name="old_drafts">Gamla utkast</string>
+    <string name="drafts_failed_loading_reply">Det gick inte att läsa in svarsuppgifterna</string>
+    <string name="draft_deleted">Utkastet har tagits bort</string>
+    <string name="drafts_toot_reply_removed">Inlägget som du skrev ett svar på har tagits bort</string>
+    <string name="debug_status">Felsökningsversion</string>
+    <string name="debug_status_message">I den här felsökningsversionen är loggning och felsökningsinformation aktiverade. Information kan läcka ut. Använd den med försiktighet.</string>
+    <string name="debug_status_message_close">Stäng</string>
+    <string name="chats">Chattar</string>
+    <string name="chat_our_last_message"><b>Du</b></string>
+    <string name="error_chat_recipient_unavailable">Mottagaren stöder inte chattar</string>
+    <string name="action_mark_as_read">Markera som läst</string>
+    <string name="action_open_in_external_app">Öppna i extern app</string>
+    <string name="action_chat">Öppna chatt</string>
+    <string name="action_expand_menu">Expandera menyn</string>
+    <string name="notification_chat_message_format">%s skickade ett meddelande till dig</string>
+    <string name="notification_chat_message_name">Chattmeddelanden</string>
+    <string name="notification_chat_message_description">Aviseringar om nya chattmeddelanden</string>
+    <string name="notification_move_format">%s flyttade till</string>
+    <string name="notification_move_name">Flytt</string>
+    <string name="notification_move_description">Aviseringar när någon du följer flyttar till en annan profil</string>
+    <string name="pref_title_other">Övrigt</string>
+    <string name="pref_title_privacy">Integritet</string>
+    <string name="key_hide_live_notification_desc">hideLiveNotifDesc</string>
+    <string name="pref_title_composing">Skrivande</string>
+    <string name="pref_title_composing_title">Skriv med tecken med nollbredd i emojier</string>
+    <string name="pref_videoplayer">Videospelare</string>
+    <string name="pref_videoplayer_replay_title">Spela upp videor igen automatiskt</string>
+    <string name="pref_crashhandler_category">Inställningar för kraschhantering</string>
+    <string name="pref_crashhandler_body">Aktivera okontrollerad rapportering av krascher via e-post</string>
+    <string name="pref_crashhandler_key">enableCrashHanlder</string>
+    <string name="pref_title_anonymize_upload_filenames">Anonymisera namn på uppladdade filer</string>
+    <string name="pref_title_hide_live_notification_description">Dölj användarnamn i liveaviseringar</string>
+    <string name="pref_title_hide_live_notification_description_toast">Detta ändras när du går tillbaka till flödet.</string>
+    <string name="pref_title_live_notifications">Liveaviseringar</string>
+    <string name="pref_summary_live_notifications">Kan öka strömförbrukningen något</string>
+    <string name="pref_title_notification_filter_chat_messages">tog emot ett chattmeddelande</string>
+    <string name="pref_title_notification_filter_move">Någon jag följer flyttade till en annan profil</string>
+    <string name="pref_title_animate_custom_emojis">Animera anpassade emojier</string>
+    <string name="pref_title_render_subscriptions_as_statuses">Visa prenumerationer som vanliga inlägg</string>
+    <string name="attachment_type_image">Bild</string>
+    <string name="attachment_type_video">Video</string>
+    <string name="attachment_type_audio">Ljud</string>
+    <string name="attachment_type_unknown">Bilaga</string>
+    <string name="link">Länk</string>
+    <string name="streaming_notification_name">Liveaviseringar</string>
+    <string name="streaming_notification_description">Visar liveaviseringar för:</string>
+    <string name="action_expires_in_toot">Inlägget förfaller om</string>
+    <string name="description_status_edited">Redigerat</string>
+    <string name="description_visibility_local">Lokalt</string>
+    <string name="post_privacy_direct">Direkt</string>
+    <string name="post_privacy_local">Lokalt</string>
+    <string name="status_replied_to_format">Svar på %s</string>
+    <string name="status_edited">Redigerat %s</string>
+    <string name="visibility_local">Lokalt: federera inte det här inlägget</string>
+    <string name="add_account_error_loading_list">Ett fel uppstod när listan skulle läsas in. Försök igen.</string>
+    <string name="add_account_error_adding_to_list">Ett fel uppstod när användaren skulle läggas till i listan. Försök igen.</string>
+    <string name="add_account_error_removing_from_list">Ett fel uppstod när användaren skulle tas bort från listan. Försök igen.</string>
+    <string name="add_account_network_error_loading_list">Ett nätverksfel uppstod när listan skulle läsas in. Försök igen.</string>
+    <string name="add_account_network_error_adding_to_list">Ett nätverksfel uppstod när användaren skulle läggas till i listan. Försök igen.</string>
+    <string name="add_account_network_error_removing_from_list">Ett nätverksfel uppstod när användaren skulle tas bort från listan. Försök igen.</string>
 </resources>
