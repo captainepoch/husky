@@ -17,9 +17,9 @@ buildVersions.versionName = "1.6.1"
 def beta = [:]
 beta.suffix = "beta"
 beta.applicationId = "su.xash.husky.${beta.suffix}"
-beta.versionSuffix = "2"
+beta.versionSuffix = "3"
 
-beta.versionCode = 8
+beta.versionCode = 9
 beta.versionName = "1.7.0"
 buildVersions.beta = beta
 
